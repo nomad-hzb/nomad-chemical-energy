@@ -10,6 +10,19 @@ from nomad.config.models.ui import (
     MenuItemTerms,
     WidgetHistogram,
     WidgetTerms,
+    Axis,
+    Column,
+    Dashboard,
+    FilterMenu,
+    FilterMenus,
+    Filters,
+    Format,
+    Layout,
+    Markers,
+    ModeEnum,
+    WidgetHistogram,
+    WidgetScatterPlot,
+    WidgetTerms,
 )
 
 schema = 'nomad_chemical_energy.schema_packages.ce_necc_package.CE_NECC_EC_GC'
@@ -37,30 +50,41 @@ necc_find_experiments_app = App(
         ]
     ),
     # Controls which columns are shown in the results table
-    columns=Columns(
-        selected=[
-            'entry_type',
-            'entry_name',
-            'entry_create_time',
-            'authors',
-            'upload_name',
-            'data.properties.cathode.lab_id#nomad_chemical_energy.schema_packages.ce_necc_package.CE_NECC_Electrode',
-            'data.properties.anode.lab_id#nomad_chemical_energy.schema_packages.ce_necc_package.CE_NECC_ElectrodeRecipe',
-        ],
-        options={
-            'entry_type': Column(label='Entry type', align='left'),
-            'entry_name': Column(label='Name', align='left'),
-            'entry_create_time': Column(label='Entry time', align='left'),
-            'authors': Column(label='Authors', align='left'),
-            'upload_name': Column(label='Upload name', align='left'),
-            'data.properties.cathode.lab_id#nomad_chemical_energy.schema_packages.ce_necc_package.CE_NECC_Electrode': Column(
-                label='Cathode ID', align='left'
-            ),
-            'data.properties.anode.lab_id#nomad_chemical_energy.schema_packages.ce_necc_package.CE_NECC_ElectrodeRecipe': Column(
-                label='Anode ID', align='left'
-            ),
-        },
-    ),
+    columns=[
+        Column(quantity='entry_type', label='Entry type', align='left', selected=False),
+        Column(quantity='entry_name', label='Name', align='left', selected=True),
+        Column(
+            quantity='entry_create_time',
+            label='Entry time',
+            align='left',
+            selected=True,
+            format=Format(mode=ModeEnum.DATE),
+        ),
+        Column(
+            quantity='authors',
+            label='Authors',
+            align='left',
+            selected=True,
+        ),
+        Column(
+            quantity='upload_name',
+            label='Upload name',
+            align='left',
+            selected=True,
+        ),
+        Column(
+            quantity=f'data.properties.cathode.lab_id#{schema}',
+            label='Cathode ID',
+            align='left',
+            selected=True,
+        ),
+        Column(
+            quantity=f'data.properties.anode.lab_id#{schema}',
+            label='Anode ID',
+            align='left',
+            selected=True,
+        ),
+    ],
     # Dictionary of search filters that are always enabled for queries made
     # within this app. This is especially important to narrow down the
     # results to the wanted subset. Any available search filter can be
