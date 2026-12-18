@@ -16,7 +16,6 @@
 # limitations under the License.
 #
 
-import json
 import os
 
 import pandas as pd
@@ -65,21 +64,6 @@ from nomad.datamodel.metainfo.plot import PlotlyFigure, PlotSection
 
 # from nomad.units import ureg
 from nomad.metainfo import Quantity, SchemaPackage, Section, SubSection
-
-from nomad_chemical_energy.schema_packages.utilities.plotly_figure_helpers import (
-    make_bode_plot,
-    make_charge_current_density_plot,
-    make_current_density_over_voltage_rhe_cv_plot,
-    make_current_density_over_voltage_rhe_plot,
-    make_current_density_plot,
-    make_current_over_voltage_cv_plot,
-    make_current_over_voltage_plot,
-    make_current_plot,
-    make_flow_rate_plot,
-    make_nyquist_plot,
-    make_oxygen_plot,
-    make_voltage_plot,
-)
 
 m_package = SchemaPackage()
 
@@ -774,9 +758,7 @@ class Bessy2_KMC3_XASTransmission(XASWithSDD, EntryData):
 
 
 class CE_NOME_ElectrochemicalImpedanceSpectroscopy(
-    ElectrochemicalImpedanceSpectroscopy,
-    EntryData,
-    PlotSection,
+    ElectrochemicalImpedanceSpectroscopy, EntryData
 ):
     m_def = Section(
         a_eln=dict(
@@ -824,14 +806,6 @@ class CE_NOME_ElectrochemicalImpedanceSpectroscopy(
                     if not self.properties:
                         self.properties = get_eis_properties(metadata)
         super().normalize(archive, logger)
-        fig1 = make_nyquist_plot(z_real=self.z_real, z_imaginary=self.z_imaginary)
-        fig2 = make_bode_plot(
-            frequency=self.frequency, z_modulus=self.z_modulus, z_angle=self.z_angle
-        )
-        self.figures = [
-            PlotlyFigure(label='Nyquist Plot', figure=json.loads(fig1.to_json())),
-            PlotlyFigure(label='Bode Plot', figure=json.loads(fig2.to_json())),
-        ]
 
 
 def get_curve_tag(methods, function):
@@ -856,7 +830,7 @@ class CE_NOME_VoilaNotebook(VoilaNotebook, EntryData):
     def get_file_uri(self, upload_id):
         if self.notebook_file is None:
             return None
-        uri = f'https://nomad-hzb-ce.de/nomad-oasis/gui/user/uploads/upload/id/{upload_id}/files/{self.notebook_file}'
+        uri = f'https://nomad-hzb-ce.helmholtz-berlin.de/projects/{upload_id}/files/{self.notebook_file}'
         return uri
 
     def normalize(self, archive, logger):
@@ -865,11 +839,7 @@ class CE_NOME_VoilaNotebook(VoilaNotebook, EntryData):
         super().normalize(archive, logger)
 
 
-class CE_NOME_CyclicVoltammetry(
-    CyclicVoltammetry,
-    EntryData,
-    PlotSection,
-):
+class CE_NOME_CyclicVoltammetry(CyclicVoltammetry, EntryData):
     m_def = Section(
         a_eln=dict(
             hide=[
@@ -930,24 +900,9 @@ class CE_NOME_CyclicVoltammetry(
                         self.properties = get_cv_properties(metadata)
 
         super().normalize(archive, logger)
-        fig1 = make_current_density_over_voltage_rhe_cv_plot(self.cycles)
-        fig2 = make_current_over_voltage_cv_plot(self.cycles)
-        self.figures = [
-            PlotlyFigure(
-                label='Current Density over Voltage RHE',
-                figure=json.loads(fig1.to_json()),
-            ),
-            PlotlyFigure(
-                label='Current over Voltage', figure=json.loads(fig2.to_json())
-            ),
-        ]
 
 
-class CE_NOME_LinearSweepVoltammetry(
-    LinearSweepVoltammetry,
-    EntryData,
-    PlotSection,
-):
+class CE_NOME_LinearSweepVoltammetry(LinearSweepVoltammetry, EntryData):
     m_def = Section(
         a_eln=dict(
             hide=[
@@ -1000,26 +955,9 @@ class CE_NOME_LinearSweepVoltammetry(
                         self.properties = get_lsv_properties(metadata)
 
         super().normalize(archive, logger)
-        fig1 = make_current_density_over_voltage_rhe_plot(
-            self.current_density, self.voltage_rhe_compensated
-        )
-        fig2 = make_current_over_voltage_plot(self.current, self.voltage)
-        self.figures = [
-            PlotlyFigure(
-                label='Current Density over Voltage RHE',
-                figure=json.loads(fig1.to_json()),
-            ),
-            PlotlyFigure(
-                label='Current over Voltage', figure=json.loads(fig2.to_json())
-            ),
-        ]
 
 
-class CE_NOME_GalvanodynamicSweep(
-    GalvanodynamicSweep,
-    EntryData,
-    PlotSection,
-):
+class CE_NOME_GalvanodynamicSweep(GalvanodynamicSweep, EntryData):
     m_def = Section(
         a_eln=dict(
             hide=[
@@ -1072,22 +1010,9 @@ class CE_NOME_GalvanodynamicSweep(
                         self.properties = get_lsg_properties(metadata)
 
         super().normalize(archive, logger)
-        fig1 = make_current_density_over_voltage_rhe_plot(
-            self.current_density, self.voltage_rhe_compensated
-        )
-        fig2 = make_current_over_voltage_plot(self.current, self.voltage)
-        self.figures = [
-            PlotlyFigure(
-                label='Current Density over Voltage RHE',
-                figure=json.loads(fig1.to_json()),
-            ),
-            PlotlyFigure(
-                label='Current over Voltage', figure=json.loads(fig2.to_json())
-            ),
-        ]
 
 
-class CE_NOME_Chronoamperometry(Chronoamperometry, EntryData, PlotSection):
+class CE_NOME_Chronoamperometry(Chronoamperometry, EntryData):
     m_def = Section(
         a_eln=dict(
             hide=[
@@ -1165,21 +1090,9 @@ class CE_NOME_Chronoamperometry(Chronoamperometry, EntryData, PlotSection):
                     if not self.station:
                         self.station = 'BESSY2 KMC3'
         super().normalize(archive, logger)
-        fig1 = make_current_plot(self.current, self.time)
-        fig2 = make_current_density_plot(self.current_density, self.time)
-        self.figures = [
-            PlotlyFigure(label='Current over Time', figure=json.loads(fig1.to_json())),
-            PlotlyFigure(
-                label='Current Density over Time', figure=json.loads(fig2.to_json())
-            ),
-        ]
 
 
-class CE_NOME_Chronopotentiometry(
-    Chronopotentiometry,
-    EntryData,
-    PlotSection,
-):
+class CE_NOME_Chronopotentiometry(Chronopotentiometry, EntryData):
     m_def = Section(
         a_eln=dict(
             hide=[
@@ -1230,13 +1143,9 @@ class CE_NOME_Chronopotentiometry(
                     if not self.properties:
                         self.properties = get_cp_properties(metadata)
         super().normalize(archive, logger)
-        fig1 = make_voltage_plot(self.time, self.voltage)
-        self.figures = [
-            PlotlyFigure(label='Voltage over Time', figure=json.loads(fig1.to_json())),
-        ]
 
 
-class CE_NOME_Chronocoulometry(Chronocoulometry, EntryData, PlotSection):
+class CE_NOME_Chronocoulometry(Chronocoulometry, EntryData):
     m_def = Section(
         a_eln=dict(
             hide=[
@@ -1286,22 +1195,9 @@ class CE_NOME_Chronocoulometry(Chronocoulometry, EntryData, PlotSection):
                     if not self.properties:
                         self.properties = get_cc_properties(metadata)
         super().normalize(archive, logger)
-        fig1 = make_charge_current_density_plot(
-            self.time, self.current_density, self.charge_density
-        )
-        self.figures = [
-            PlotlyFigure(
-                label='Charge and Current Density',
-                figure=json.loads(fig1.to_json()),
-            ),
-        ]
 
 
-class CE_NOME_OpenCircuitVoltage(
-    OpenCircuitVoltage,
-    EntryData,
-    PlotSection,
-):
+class CE_NOME_OpenCircuitVoltage(OpenCircuitVoltage, EntryData):
     m_def = Section(
         a_eln=dict(
             hide=[
@@ -1352,10 +1248,6 @@ class CE_NOME_OpenCircuitVoltage(
                     if not self.properties:
                         self.properties = get_ocv_properties(metadata)
         super().normalize(archive, logger)
-        fig1 = make_voltage_plot(self.time, self.voltage)
-        self.figures = [
-            PlotlyFigure(label='Voltage over Time', figure=json.loads(fig1.to_json())),
-        ]
 
 
 class CE_NOME_UVvismeasurement(UVvisMeasurement, EntryData, PlotSection):
@@ -1445,7 +1337,7 @@ class CE_NOME_UVvismeasurement(UVvisMeasurement, EntryData, PlotSection):
         super().normalize(archive, logger)
 
 
-class CE_NOME_PhaseFluorometryOxygen(PhaseFluorometryOxygen, EntryData, PlotSection):
+class CE_NOME_PhaseFluorometryOxygen(PhaseFluorometryOxygen, EntryData):
     m_def = Section(
         a_eln=dict(
             hide=[
@@ -1503,13 +1395,9 @@ class CE_NOME_PhaseFluorometryOxygen(PhaseFluorometryOxygen, EntryData, PlotSect
                 raise e
 
         super().normalize(archive, logger)
-        fig1 = make_oxygen_plot(self.time, self.oxygen)
-        self.figures = [
-            PlotlyFigure(label='Oxygen over Time', figure=json.loads(fig1.to_json())),
-        ]
 
 
-class CE_NOME_PumpRateMeasurement(PumpRateMeasurement, EntryData, PlotSection):
+class CE_NOME_PumpRateMeasurement(PumpRateMeasurement, EntryData):
     m_def = Section(
         a_eln=dict(
             hide=[
@@ -1554,12 +1442,6 @@ class CE_NOME_PumpRateMeasurement(PumpRateMeasurement, EntryData, PlotSection):
             except Exception as e:
                 logger.error(e)
         super().normalize(archive, logger)
-        fig1 = make_flow_rate_plot(
-            self.time, self.flow_rate_measured, self.flow_rate_set
-        )
-        self.figures = [
-            PlotlyFigure(label='Flow Rate', figure=json.loads(fig1.to_json())),
-        ]
 
 
 class CE_NOME_TIF_Image(BaseMeasurement, EntryData):
