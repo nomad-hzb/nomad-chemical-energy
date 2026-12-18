@@ -268,7 +268,9 @@ def test_kmc3_parser_new_header():
     assert len(archive.data.sdd_parameters[0].fluo) == 483
     assert round(archive.data.sdd_parameters[1].slope, 5) == 1.00108
     assert archive.data.quality_annotation == 'ICR within specified bounds'
-    assert len(archive.data.figures) == 4 # check if "seconds" is really the correct plot
+    assert (
+        len(archive.data.figures) == 4
+    )  # check if "seconds" is really the correct plot
     assert len(archive.data.sdd_parameters[0].figures) == 1
 
 
@@ -724,7 +726,7 @@ def test_zahner_isw_ca_acmd_parser():
     assert archive.data
     assert 'chronoamperometry' in str(archive.data.m_def).lower()
     assert len(archive.data.time) == 601
-    assert len(archive.data.figures) == 2 # no charge or current density
+    assert len(archive.data.figures) == 2  # no charge or current density
 
 
 def test_zahner_isw_cp_acmd_parser():
@@ -733,7 +735,7 @@ def test_zahner_isw_cp_acmd_parser():
     assert archive.data
     assert 'chronopotentiometry' in str(archive.data.m_def).lower()
     assert len(archive.data.time) == 301
-    assert len(archive.data.figures) == 2 # no charge or current_density
+    assert len(archive.data.figures) == 2  # no charge or current_density
 
 
 def test_zahner_isw_gds_acmd_parser():
@@ -742,7 +744,7 @@ def test_zahner_isw_gds_acmd_parser():
     assert archive.data
     assert 'galvanodynamicsweep' in str(archive.data.m_def).lower()
     assert len(archive.data.time) == 282
-    assert len(archive.data.figures) == 3 # no current_density (no sample area)
+    assert len(archive.data.figures) == 3  # no current_density (no sample area)
 
 
 def test_zahner_ism_geis_acmd_parser():
@@ -772,8 +774,8 @@ def test_zahner_isc_cv_acmd_parser():
     assert 'cyclicvolt' in str(archive.data.m_def).lower()
     assert len(archive.data.cycles[0].current) == 446
     assert round(archive.data.properties.limit_potential_1.magnitude, 5) == 0.6
-    assert len(archive.data.figures) == 1 # no current density (no sample area)
-    assert len(archive.data.cycles[0].figures) == 2 # no current density
+    assert len(archive.data.figures) == 1  # no current density (no sample area)
+    assert len(archive.data.cycles[0].figures) == 2  # no current density
 
 
 def test_chi_bin_ca_acmd_parser():
@@ -812,8 +814,8 @@ def test_chi_bin_cv_acmd_parser():
     assert len(archive.data.cycles[0].current) == 2100
     assert round(archive.data.properties.limit_potential_1.magnitude, 5) == 0.65
     assert archive.data.station == 'CHI760E'
-    assert len(archive.data.figures) == 1 # no area from chi file
-    assert len(archive.data.cycles[0].figures) == 0 # no time from chi file
+    assert len(archive.data.figures) == 1  # no area from chi file
+    assert len(archive.data.cycles[0].figures) == 0  # no time from chi file
 
 
 def test_chi_bin_eis_acmd_parser():
@@ -826,7 +828,7 @@ def test_chi_bin_eis_acmd_parser():
     assert round(archive.data.measurements[0].ac_voltage.magnitude, 1) == 5.0
     assert archive.data.station == 'CHI760E'
     assert len(archive.data.figures) == 2
-    assert len(archive.data.measurements[0].data.figures) == 0 # no time from chi file
+    assert len(archive.data.measurements[0].data.figures) == 0  # no time from chi file
 
 
 def test_chi_bin_lsv_acmd_parser():
@@ -839,7 +841,7 @@ def test_chi_bin_lsv_acmd_parser():
     assert round(archive.data.voltage[0].magnitude, 5) == 0.4
     assert round(archive.data.properties.scan_rate.to('V/s').magnitude, 3) == 0.001
     assert archive.data.station == 'CHI760E'
-    assert len(archive.data.figures) == 1 # no time from chi file
+    assert len(archive.data.figures) == 1  # no time from chi file
 
 
 def test_chi_txt_ca_acmd_parser():
@@ -875,7 +877,7 @@ def test_chi_txt_lsv_acmd_parser():
     assert 'linear' in str(archive.data.m_def).lower()
     assert round(archive.data.voltage[0].magnitude, 5) == -0.2
     assert archive.data.station == 'CHI760E'
-    assert len(archive.data.figures) == 1 # no time from chi file
+    assert len(archive.data.figures) == 1  # no time from chi file
 
 
 def test_chi_txt_eis_acmd_parser():
@@ -887,7 +889,7 @@ def test_chi_txt_eis_acmd_parser():
     assert round(archive.data.measurements[0].ac_voltage.magnitude, 1) == 5.0
     assert archive.data.station == 'CHI760E'
     assert len(archive.data.figures) == 2
-    assert len(archive.data.measurements[0].data.figures) == 0 # no time from chi file
+    assert len(archive.data.measurements[0].data.figures) == 0  # no time from chi file
 
 
 def test_chi_txt_cv_acmd_parser():
@@ -898,8 +900,8 @@ def test_chi_txt_cv_acmd_parser():
     assert len(archive.data.cycles[0].current) == 1400
     assert round(archive.data.properties.limit_potential_1.magnitude, 5) == 0.2
     assert archive.data.station == 'CHI760E'
-    assert len(archive.data.figures) == 1 # no area from chi file
-    assert len(archive.data.cycles[0].figures) == 0 # no time from chi file
+    assert len(archive.data.figures) == 1  # no area from chi file
+    assert len(archive.data.cycles[0].figures) == 0  # no time from chi file
 
 
 def test_palmense_lsv_acmd_parser():
@@ -910,7 +912,7 @@ def test_palmense_lsv_acmd_parser():
     assert round(archive.data.datetime.timestamp(), 0) == 1752740575
     assert len(archive.data.current) == 121
     assert round(archive.data.voltage[0].magnitude, 5) == -0.09996
-    assert len(archive.data.figures) == 4 # no charge density (area missing)
+    assert len(archive.data.figures) == 4  # no charge density (area missing)
 
 
 def test_palmense_ocp_acmd_parser():
@@ -945,7 +947,9 @@ def test_palmense_peis_acmd_parser():
     assert len(archive.data.measurements[0].data.frequency) == 64
     assert round(archive.data.measurements[0].data.frequency[0].magnitude, 5) == 200000
     assert len(archive.data.figures) == 2
-    assert len(archive.data.measurements[0].data.figures) == 0 # no time from pssession file
+    assert (
+        len(archive.data.measurements[0].data.figures) == 0
+    )  # no time from pssession file
 
 
 def test_palmense_cp_acmd_parser():

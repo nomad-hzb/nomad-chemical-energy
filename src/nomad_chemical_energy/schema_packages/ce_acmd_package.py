@@ -747,7 +747,8 @@ class CE_ACMD_CyclicVoltammetry(CyclicVoltammetry, EntryData):
 
 
 class CE_ACMD_ElectrolyserPerformanceEvaluation(
-    ElectrolyserPerformanceEvaluation, EntryData):
+    ElectrolyserPerformanceEvaluation, EntryData
+):
     m_def = Section(
         a_eln=dict(
             hide=['location', 'steps', 'instruments', 'results', 'lab_id'],
@@ -808,8 +809,7 @@ class CE_ACMD_ElectrolyserPerformanceEvaluation(
         super().normalize(archive, logger)
 
 
-class CE_ACMD_GEIS(
-    ElectrochemicalImpedanceSpectroscopyMultiple, EntryData):
+class CE_ACMD_GEIS(ElectrochemicalImpedanceSpectroscopyMultiple, EntryData):
     m_def = Section(
         a_eln=dict(
             hide=[
@@ -1136,8 +1136,7 @@ class CE_ACMD_OpenCircuitVoltage(OpenCircuitVoltage, EntryData):
         super().normalize(archive, logger)
 
 
-class CE_ACMD_PEIS(
-    ElectrochemicalImpedanceSpectroscopyMultiple, EntryData):
+class CE_ACMD_PEIS(ElectrochemicalImpedanceSpectroscopyMultiple, EntryData):
     m_def = Section(
         a_eln=dict(
             hide=[

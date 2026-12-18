@@ -25,7 +25,6 @@ from datetime import datetime as dt
 from datetime import timedelta as td
 
 import numpy as np
-
 from baseclasses.chemical_energy import VoltammetryCycleWithPlot
 from baseclasses.chemical_energy.electrochemical_impedance_spectroscopy import (
     EISCycle,

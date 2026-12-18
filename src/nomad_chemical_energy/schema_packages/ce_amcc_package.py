@@ -39,7 +39,6 @@ from nomad_chemical_energy.schema_packages.utilities.plotly_figure_helpers impor
     make_current_density_over_voltage_rhe_cv_plot,
 )
 
-
 m_package = SchemaPackage()
 
 # %% ####################### Entities
