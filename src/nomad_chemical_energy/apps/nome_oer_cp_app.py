@@ -14,11 +14,11 @@ nome_oer_cp_app = App(
     # Path used in the URL, must be unique
     path='nome-oer-cp',
     # Used to categorize apps in the explore menu
-    category='NOME Data',
+    category='AMNE Data',
     # Brief description used in the app menu
-    description='Provides filters to explore OER CP entries of the NOME group.',
+    description='Provides filters to explore OER CP entries of the AMNE group.',
     # Longer description that can also use markdown
-    readme='Provides filters to explore OER CP entries of the NOME group.',
+    readme='Provides filters to explore OER CP entries of the AMNE group.',
     # Controls the available search filters. If you want to filter by
     # quantities in a schema package, you need to load the schema package
     # explicitly here. Note that you can use a glob syntax to load the

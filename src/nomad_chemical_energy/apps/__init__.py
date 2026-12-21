@@ -1,7 +1,9 @@
 from nomad.config.models.plugins import AppEntryPoint
 
 from nomad_chemical_energy.apps.acmd_oer_app import acmd_oer_app
+from nomad_chemical_energy.apps.acmd_sample_app import acmd_sample_app
 from nomad_chemical_energy.apps.amcc_reproducibility_app import amcc_reproducibility_app
+from nomad_chemical_energy.apps.amne_sample_app import amne_sample_app
 from nomad_chemical_energy.apps.catlab_combinatorial_app import catlab_combinatorial_app
 from nomad_chemical_energy.apps.catlab_pixel_app import catlab_pixel_app
 from nomad_chemical_energy.apps.documentation_tools_app import documentation_tools_app
@@ -9,7 +11,6 @@ from nomad_chemical_energy.apps.eln_app import eln_app
 from nomad_chemical_energy.apps.necc_compare_app import necc_compare_app
 from nomad_chemical_energy.apps.necc_find_app import necc_find_experiments_app
 from nomad_chemical_energy.apps.nome_oer_cp_app import nome_oer_cp_app
-from nomad_chemical_energy.apps.nome_sample_app import nome_sample_app
 from nomad_chemical_energy.apps.voila_finder_app import voila_finder_app
 
 documentation_tools_app = AppEntryPoint(
@@ -30,10 +31,10 @@ voila_finder_app = AppEntryPoint(
     app=voila_finder_app,
 )
 
-nome_sample_app = AppEntryPoint(
-    name='ExploreNOMESample',
-    description='Search and find your NOME samples.',
-    app=nome_sample_app,
+amne_sample_app = AppEntryPoint(
+    name='ExploreAMNESample',
+    description='Search and find your AMNE samples.',
+    app=amne_sample_app,
 )
 
 nome_oer_cp_analysis_app = AppEntryPoint(
@@ -46,6 +47,12 @@ acmd_oer_app = AppEntryPoint(
     name='ExploreOER',
     description='Provides filters to explore OER analysis entries of the ACMD group.',
     app=acmd_oer_app,
+)
+
+acmd_sample_app = AppEntryPoint(
+    name='ExploreACMDSample',
+    description='Search and find your ACMD samples.',
+    app=acmd_sample_app,
 )
 
 amcc_reproducibility_app = AppEntryPoint(

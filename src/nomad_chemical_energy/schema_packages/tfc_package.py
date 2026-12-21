@@ -36,10 +36,6 @@ from nomad.datamodel.data import EntryData
 from nomad.datamodel.metainfo.plot import PlotlyFigure, PlotSection
 from nomad.metainfo import Datetime, Quantity, SchemaPackage, Section, SubSection
 
-from nomad_chemical_energy.schema_packages.utilities.plotly_figure_helpers import (
-    make_xrd_library_plot,
-)
-
 m_package = SchemaPackage()
 
 # %% ####################### Entities
@@ -644,7 +640,7 @@ def xrd_read(file_object):
     return df
 
 
-class TFC_XRDMetalJetLibrary(XRDLibrary, EntryData, PlotSection):
+class TFC_XRDMetalJetLibrary(XRDLibrary, EntryData):
     m_def = Section(
         label='XRD Measurement Library',
         a_eln=dict(
@@ -713,10 +709,6 @@ class TFC_XRDMetalJetLibrary(XRDLibrary, EntryData, PlotSection):
             self.material_names = material_name
 
         super().normalize(archive, logger)
-        fig1 = make_xrd_library_plot(self.measurements)
-        self.figures = [
-            PlotlyFigure(label='XRD', figure=fig1.to_plotly_json()),
-        ]
 
 
 # %%######################## Generic Entries

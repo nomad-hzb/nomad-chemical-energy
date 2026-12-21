@@ -17,8 +17,6 @@
 #
 
 
-import json
-
 # from nomad.units import ureg
 from baseclasses.characterizations import (
     SPV,
@@ -50,22 +48,12 @@ from baseclasses.wet_chemical_deposition import (
     WetChemicalDeposition,
 )
 from nomad.datamodel.data import EntryData
-from nomad.datamodel.metainfo.plot import PlotlyFigure, PlotSection
 from nomad.metainfo import (
     Quantity,
     Reference,
     SchemaPackage,
     Section,
     SubSection,
-)
-
-from nomad_chemical_energy.schema_packages.utilities.plotly_figure_helpers import (
-    make_current_over_voltage_plot,
-    make_current_plot,
-    make_raman_plot,
-    make_voltage_plot,
-    make_xrd_data_plot,
-    make_xy_plot,
 )
 
 from .utilities.ce_nsli_id import CENSLIIdentifier
@@ -334,7 +322,7 @@ class CE_NSLI_SEM(SEM_Microscope_Merlin, EntryData):
     )
 
 
-class CE_NSLI_XRD_XY(XRD, EntryData, PlotSection):
+class CE_NSLI_XRD_XY(XRD, EntryData):
     m_def = Section(
         a_eln=dict(
             hide=[
@@ -364,13 +352,6 @@ class CE_NSLI_XRD_XY(XRD, EntryData, PlotSection):
             ),
         ),
     )
-
-    def normalize(self, archive, logger):
-        super().normalize(archive, logger)
-        fig1 = make_xrd_data_plot(self.data)
-        self.figures = [
-            PlotlyFigure(label='XRD', figure=json.loads(fig1.to_json())),
-        ]
 
     sample_preparation = Quantity(
         type=Reference(WetChemicalDeposition.m_def),
@@ -410,7 +391,7 @@ class CE_NSLI_XRD_XY(XRD, EntryData, PlotSection):
 # %%####################################### Measurements
 
 
-class CE_NSLI_CyclicVoltammetry(CyclicVoltammetry, EntryData, PlotSection):
+class CE_NSLI_CyclicVoltammetry(CyclicVoltammetry, EntryData):
     m_def = Section(
         a_eln=dict(
             hide=[
@@ -427,18 +408,8 @@ class CE_NSLI_CyclicVoltammetry(CyclicVoltammetry, EntryData, PlotSection):
         ),
     )
 
-    def normalize(self, archive, logger):
-        super().normalize(archive, logger)
-        fig1 = make_current_over_voltage_plot(self.current, self.voltage)
-        self.figures = [
-            PlotlyFigure(
-                label='Current over Voltage',
-                figure=json.loads(fig1.to_json()),
-            ),
-        ]
 
-
-class CE_NSLI_Chronoamperometry(Chronoamperometry, EntryData, PlotSection):
+class CE_NSLI_Chronoamperometry(Chronoamperometry, EntryData):
     m_def = Section(
         a_eln=dict(
             hide=[
@@ -455,15 +426,8 @@ class CE_NSLI_Chronoamperometry(Chronoamperometry, EntryData, PlotSection):
         ),
     )
 
-    def normalize(self, archive, logger):
-        super().normalize(archive, logger)
-        fig1 = make_current_plot(self.current, self.time)
-        self.figures = [
-            PlotlyFigure(label='Current over Time', figure=json.loads(fig1.to_json())),
-        ]
 
-
-class CE_NSLI_OpenCircuitVoltage(OpenCircuitVoltage, EntryData, PlotSection):
+class CE_NSLI_OpenCircuitVoltage(OpenCircuitVoltage, EntryData):
     m_def = Section(
         a_eln=dict(
             hide=[
@@ -479,13 +443,6 @@ class CE_NSLI_OpenCircuitVoltage(OpenCircuitVoltage, EntryData, PlotSection):
             ]
         ),
     )
-
-    def normalize(self, archive, logger):
-        super().normalize(archive, logger)
-        fig1 = make_voltage_plot(self.time, self.voltage)
-        self.figures = [
-            PlotlyFigure(label='Voltage over Time', figure=json.loads(fig1.to_json())),
-        ]
 
 
 class CE_NSLI_ConstantPotential(ConstantPotential, EntryData):
@@ -494,38 +451,16 @@ class CE_NSLI_ConstantPotential(ConstantPotential, EntryData):
     )
 
 
-class CE_NSLI_RamanSpectroscopy(Raman, EntryData, PlotSection):
+class CE_NSLI_RamanSpectroscopy(Raman, EntryData):
     m_def = Section(
         a_eln=dict(hide=['lab_id', 'solution', 'users', 'location', 'end_time']),
     )
 
-    def normalize(self, archive, logger):
-        super().normalize(archive, logger)
-        fig1 = make_raman_plot(
-            self.raman_shift, self.intensity, self.peaks_raman, self.peaks_intensity
-        )
-        self.figures = [
-            PlotlyFigure(label='Raman Spectrum', figure=json.loads(fig1.to_json())),
-        ]
 
-
-class CE_NSLI_InfraredSpectroscopy(InfraredSpectroscopy, EntryData, PlotSection):
+class CE_NSLI_InfraredSpectroscopy(InfraredSpectroscopy, EntryData):
     m_def = Section(
         a_eln=dict(hide=['lab_id', 'solution', 'users', 'location', 'end_time']),
     )
-
-    def normalize(self, archive, logger):
-        super().normalize(archive, logger)
-        fig1 = make_xy_plot(
-            self.wave_number,
-            self.absorbance,
-            'Absorbance',
-            'Wave Number',
-            'Absorbance',
-        )
-        self.figures = [
-            PlotlyFigure(label='Absorbance', figure=json.loads(fig1.to_json())),
-        ]
 
 
 class CE_NSLI_XAS(XAS, EntryData):
@@ -558,22 +493,10 @@ class CE_NSLI_XPEEM(XPEEM, EntryData):
     )
 
 
-class CE_NSLI_Photocurrent(PhotoCurrent, EntryData, PlotSection):
+class CE_NSLI_Photocurrent(PhotoCurrent, EntryData):
     m_def = Section(
         a_eln=dict(hide=['lab_id', 'solution', 'users', 'location', 'end_time']),
     )
-
-    def normalize(self, archive, logger):
-        super().normalize(archive, logger)
-        fig1 = make_xy_plot(
-            self.energy, self.voltage, 'Voltage over Energy', 'Energy', 'Voltage'
-        )
-        self.figures = [
-            PlotlyFigure(
-                label='Voltage over Energy',
-                figure=json.loads(fig1.to_json()),
-            ),
-        ]
 
     # def normalize(self, archive, logger):
     #     super(CE_NSLI_Photocurrent, self).normalize(archive, logger)
@@ -624,26 +547,10 @@ class CE_NSLI_Photocurrent(PhotoCurrent, EntryData, PlotSection):
     #     self.electro_measurements = electro_measurements_list
 
 
-class CE_NSLI_SPV(SPV, EntryData, PlotSection):
+class CE_NSLI_SPV(SPV, EntryData):
     m_def = Section(
         a_eln=dict(hide=['lab_id', 'solution', 'users', 'location', 'end_time']),
     )
-
-    def normalize(self, archive, logger):
-        super().normalize(archive, logger)
-        fig1 = make_xy_plot(
-            self.wavelength,
-            self.volt,
-            'Voltage over Wavelength',
-            'Wavelength',
-            'Voltage',
-        )
-        self.figures = [
-            PlotlyFigure(
-                label='Voltage over Wavelength',
-                figure=json.loads(fig1.to_json()),
-            ),
-        ]
 
 
 # %%####################################### Generic Entries

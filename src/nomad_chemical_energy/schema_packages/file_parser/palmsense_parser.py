@@ -25,11 +25,11 @@ from datetime import datetime as dt
 from datetime import timedelta as td
 
 import numpy as np
+from baseclasses.chemical_energy import VoltammetryCycleWithPlot
 from baseclasses.chemical_energy.electrochemical_impedance_spectroscopy import (
     EISCycle,
     EISPropertiesWithData,
 )
-from baseclasses.chemical_energy.voltammetry import VoltammetryCycle
 from nomad.units import ureg
 
 
@@ -88,7 +88,7 @@ def map_voltammetry_data(entry, data):
 
         cycles = []
         for dataset in cycles_sorted.values():
-            cycle_entry = VoltammetryCycle()
+            cycle_entry = VoltammetryCycleWithPlot()
             map_voltammetry_curve(cycle_entry, dataset)
             cycles.append(cycle_entry)
         entry.cycles = cycles

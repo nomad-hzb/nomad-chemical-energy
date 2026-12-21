@@ -16,17 +16,17 @@ from nomad.config.models.ui import (
 )
 
 schema = 'nomad_chemical_energy.schema_packages.ce_nome_package.CE_NOME_Sample'
-nome_sample_app = App(
+amne_sample_app = App(
     # Label of the App
-    label='Explore NOME Samples',
+    label='Explore AMNE Samples',
     # Path used in the URL, must be unique
-    path='nome-samples',
+    path='amne-samples',
     # Used to categorize apps in the explore menu
-    category='NOME Data',
+    category='AMNE Data',
     # Brief description used in the app menu
-    description='Search and find your NOME samples.',
+    description='Search and find your AMNE samples.',
     # Longer description that can also use markdown
-    readme='Search and find your NOME samples.',
+    readme='Search and find your AMNE samples.',
     # Controls the available search filters. If you want to filter by
     # quantities in a schema package, you need to load the schema package
     # explicitly here. Note that you can use a glob syntax to load the

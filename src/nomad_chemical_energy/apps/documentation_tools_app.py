@@ -19,7 +19,7 @@ documentation_tools_app = App(
     # Path used in the URL, must be unique
     path='doctool',
     # Used to categorize apps in the explore menu
-    category='NOME Data',
+    category='AMNE Data',
     # Brief description used in the app menu
     description='Search and find your documentation tools.',
     # Longer description that can also use markdown
